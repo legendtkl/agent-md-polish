@@ -1,0 +1,29 @@
+{
+  "name": "agent-md-polish",
+  "version": "1.2.0",
+  "description": "CLI to create, audit, and install AGENTS.md/CLAUDE.md guidance across coding agents",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "agent-md-polish": "bin/agent-md-polish.js"
+  },
+  "main": "lib/agent-md-polish.js",
+  "files": [
+    "bin",
+    "lib",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "scripts": {
+    "lint": "node --test test/*.test.js",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "bash scripts/e2e.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
