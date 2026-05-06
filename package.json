@@ -19,7 +19,7 @@
     "CLAUDE.md"
   ],
   "scripts": {
-    "lint": "node --test test/*.test.js",
+    "lint": "node --check lib/agent-md-polish.js bin/agent-md-polish.js",
     "test": "node --test test/*.test.js",
     "test:e2e": "bash scripts/e2e.sh"
   },
