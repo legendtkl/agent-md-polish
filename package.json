@@ -11,7 +11,7 @@
     "lib/"
   ],
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "test:e2e": "node --test test/e2e.test.js",
     "self-audit": "node bin/agents-md-polish.js audit AGENTS.md"
   },
