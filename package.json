@@ -1,0 +1,40 @@
+{
+  "name": "agents-md-polish",
+  "version": "0.1.0",
+  "description": "Audit and polish AGENTS.md / CLAUDE.md guidance files for code agents.",
+  "type": "module",
+  "bin": {
+    "agents-md-polish": "bin/agents-md-polish.js"
+  },
+  "files": [
+    "bin/",
+    "lib/"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "test:e2e": "node --test test/e2e.test.js",
+    "self-audit": "node bin/agents-md-polish.js audit AGENTS.md"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "agents-md",
+    "claude-md",
+    "claude-code",
+    "codex",
+    "agent",
+    "ai",
+    "skill"
+  ],
+  "homepage": "https://github.com/legendtkl/agents-md-polish",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legendtkl/agents-md-polish.git"
+  },
+  "bugs": {
+    "url": "https://github.com/legendtkl/agents-md-polish/issues"
+  },
+  "license": "MIT",
+  "author": "legendtkl"
+}
