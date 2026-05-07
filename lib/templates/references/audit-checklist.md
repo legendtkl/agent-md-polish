@@ -2,7 +2,7 @@
 
 # Audit checklist
 
-The deterministic rules live in the bundled `scripts/audit_agents_md.js`
+The deterministic rules live in the bundled `scripts/audit_agents_md.mjs`
 script (which delegates to `agents-md-polish audit` when the CLI is
 installed). This document is the *agent-facing* reference: when the
 skill is running the polish workflow, look up each issue here for the

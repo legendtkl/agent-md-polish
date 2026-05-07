@@ -35,10 +35,10 @@ Check the repo root first, then any nested `AGENTS.md` files in subdirectories
 
 Use `references/audit-checklist.md` to score each file. The deterministic
 checks (line count, byte size, broken file references) live in
-`scripts/audit_agents_md.js` — run it first:
+`scripts/audit_agents_md.mjs` — run it first:
 
 ```
-node scripts/audit_agents_md.js <file>
+node scripts/audit_agents_md.mjs <file>
 ```
 
 The script exits non-zero on broken file references or missing files. Read
