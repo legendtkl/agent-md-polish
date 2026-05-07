@@ -74,6 +74,7 @@ test('init --create-agents writes starter AGENTS.md when missing', silent(async 
     assert.match(agents, /^# AGENTS\.md$/m);
     assert.match(agents, /## Invariants/);
     assert.match(agents, /## Verification matrix/);
+    assert.match(agents, /Run `\/agents-md-polish` in Claude Code or `\$agents-md-polish` in Codex/);
   } finally { await cleanup(); }
 }));
 

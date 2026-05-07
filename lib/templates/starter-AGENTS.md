@@ -4,7 +4,7 @@
 <!--
 Starter template. Edit freely — agents-md-polish will not overwrite without --force.
 Target length: under 200 lines (Anthropic recommendation; longer reduces adherence).
-Run `/agents-md-polish` inside Claude Code or Codex to audit and improve this file.
+Run `/agents-md-polish` in Claude Code or `$agents-md-polish` in Codex to audit and improve this file.
 -->
 
 ## Invariants
