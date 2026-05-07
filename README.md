@@ -136,7 +136,7 @@ node bin/agents-md-polish.js init --tools claude,codex --project-dir /tmp/test -
 v0.1 (current):
 
 - Claude Code + Codex install
-- 11 audit rules
+- 12 audit checks
 - AGENTS.md / CLAUDE.md generation
 
 v0.2 (planned):
