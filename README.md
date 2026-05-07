@@ -37,26 +37,121 @@ cd your-project
 agents-md-polish init --tools claude,codex --create-agents --bridge --yes
 ```
 
-This installs:
+This installs the explicit agent triggers:
 
-- A reusable skill the agent loads on demand
 - A `/agents-md-polish` slash command for Claude Code
-- A starter `AGENTS.md` (if none exists)
-- A `CLAUDE.md` bridge (`@AGENTS.md`)
+- A `$agents-md-polish` skill command for Codex
 
-Then inside Claude Code:
+It also installs the skill files those triggers load. Because this example
+uses `--create-agents` and `--bridge`, it can also create:
+
+- `AGENTS.md`, if none exists. This is a short starter guidance file with
+  TODOs for invariants, project map, commands, verification, and done
+  criteria. It is meant to be edited into project-specific agent guidance.
+- `CLAUDE.md` as a bridge to `AGENTS.md` (`@AGENTS.md`)
+
+### Claude Code
 
 ```
 /agents-md-polish
 ```
 
-Or inside Codex, just describe your intent — the skill auto-triggers on
-phrases like "audit my AGENTS.md", "improve our agent guidance", "make
-CLAUDE.md shorter":
+You can pass a lightweight intent:
+
+```
+/agents-md-polish audit
+/agents-md-polish polish
+/agents-md-polish create
+```
+
+Natural-language trigger:
 
 ```
 > polish my AGENTS.md
+> audit CLAUDE.md and suggest a shorter version
+> create a starter AGENTS.md for this repo
 ```
+
+### Codex
+
+Codex can use the installed skill in two ways.
+
+Explicit skill trigger:
+
+```
+> $agents-md-polish audit AGENTS.md and summarize the risks
+> $agents-md-polish polish this repo's AGENTS.md, then run the audit again
+> $agents-md-polish create a starter AGENTS.md for this project
+```
+
+Use `$agents-md-polish` when the request is short or ambiguous and you want
+Codex to load this exact skill instead of treating the message as a generic
+editing task.
+
+Natural-language trigger:
+
+```
+> polish my AGENTS.md
+> audit our agent guidance and propose edits before changing files
+> make CLAUDE.md shorter and bridge it to AGENTS.md if they overlap
+```
+
+Natural language works well when the intent is already clear from the words
+you use. The explicit trigger is safer for docs, demos, and repeatable team
+workflows.
+
+## Usage examples
+
+Install only the Codex skill, which enables `$agents-md-polish`:
+
+```bash
+npx agents-md-polish init --tools codex --delivery skills --yes
+```
+
+Install Claude Code command + skill, and Codex skill, in one pass:
+
+```bash
+npx agents-md-polish init --tools claude,codex --create-agents --bridge --yes
+```
+
+Preview what would be installed:
+
+```bash
+agents-md-polish init --tools claude,codex --create-agents --bridge --dry-run
+```
+
+Audit an existing guidance file:
+
+```bash
+agents-md-polish audit AGENTS.md
+```
+
+Get machine-readable audit output for CI or a custom script:
+
+```bash
+agents-md-polish audit AGENTS.md --json
+```
+
+Inspect what this project already has installed:
+
+```bash
+agents-md-polish doctor
+```
+
+## Choosing an entry point
+
+| Entry point | Best for | Example |
+|---|---|---|
+| CLI `audit` | Deterministic checks in scripts or CI | `agents-md-polish audit AGENTS.md` |
+| CLI `init` | Installing skills, commands, starter files | `agents-md-polish init --tools codex --yes` |
+| Claude slash command | Interactive Claude Code cleanup | `/agents-md-polish polish` |
+| Claude natural language | Normal Claude Code sessions where intent is clear | `polish my AGENTS.md` |
+| Codex `$agents-md-polish` | Forcing this exact skill to load | `$agents-md-polish audit AGENTS.md` |
+| Codex natural language | Normal Codex sessions where intent is clear | `polish my AGENTS.md` |
+
+The CLI reports issues; the skill turns those issues into an agent workflow:
+discover files, audit them, explain the "why", propose diffs, and apply the
+changes you accept.
 
 ## Commands
 
