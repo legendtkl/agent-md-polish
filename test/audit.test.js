@@ -124,6 +124,49 @@ test('audit fires NESTED_SPLIT_SUGGEST when byte threshold is exceeded', async (
   } finally { await cleanup(); }
 });
 
+test('audit fires PROCEDURAL_SECTION_BLOAT on long runbook sections', async () => {
+  const { dir, cleanup } = await makeTmpRepo();
+  try {
+    const steps = Array.from({ length: 20 }, (_, i) => `step-${i}`).join('\n');
+    const p = await writeFixture(dir, 'AGENTS.md', `# AGENTS.md\n## Local deploy\n\n\`\`\`bash\n${steps}\n\`\`\`\n`);
+    const r = await audit(p);
+    const issue = r.issues.find((i) => i.rule === 'PROCEDURAL_SECTION_BLOAT');
+    assert.equal(issue?.severity, 'warn');
+  } finally { await cleanup(); }
+});
+
+test('audit fires REFERENCE_INVENTORY_BLOAT on long link catalogs', async () => {
+  const { dir, cleanup } = await makeTmpRepo();
+  try {
+    for (let i = 0; i < 9; i++) await writeFixture(dir, `doc-${i}.md`, 'ok');
+    const links = Array.from({ length: 16 }, (_, i) => `- Topic ${i}: [doc-${i % 9}](doc-${i % 9}.md)`).join('\n');
+    const p = await writeFixture(dir, 'AGENTS.md', `# AGENTS.md\n## Documentation catalog\n\n${links}\n\nUse these docs when relevant.\n`);
+    const r = await audit(p);
+    const issue = r.issues.find((i) => i.rule === 'REFERENCE_INVENTORY_BLOAT');
+    assert.equal(issue?.severity, 'warn');
+  } finally { await cleanup(); }
+});
+
+test('audit fires SIMILAR_SECTION_CONTENT on duplicated guidance sections', async () => {
+  const { dir, cleanup } = await makeTmpRepo();
+  try {
+    const p = await writeFixture(dir, 'AGENTS.md', `# AGENTS.md
+## Read order
+- Frontend tasks: read \`web/AGENTS.md\` first.
+- Backend tasks: read \`api/AGENTS.md\` first.
+- Full-stack tasks: read \`docs/integration.md\` and \`docs/strategy.md\`.
+
+## Required startup actions
+- For frontend work, read \`web/AGENTS.md\` first.
+- For backend work, read \`api/AGENTS.md\` first.
+- For full-stack work, read \`docs/integration.md\` and \`docs/strategy.md\`.
+`);
+    const r = await audit(p);
+    const issue = r.issues.find((i) => i.rule === 'SIMILAR_SECTION_CONTENT');
+    assert.equal(issue?.severity, 'warn');
+  } finally { await cleanup(); }
+});
+
 test('audit fires BROKEN_FILE_REFERENCE on missing markdown link', async () => {
   const { dir, cleanup } = await makeTmpRepo();
   try {
