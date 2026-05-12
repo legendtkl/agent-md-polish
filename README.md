@@ -195,6 +195,9 @@ for machine-readable output.
 | `INLINE_CODE_BLOCK_LINES` | warn / error | >15 / >30 | p75 sample |
 | `CAPS_IMPERATIVE_COUNT` | info | >5 | sample max=4 |
 | `CAPS_IMPERATIVE_RATIO` | warn | >10% of bullets | HumanLayer |
+| `PROCEDURAL_SECTION_BLOAT` | warn | >18-line runbook-like H2 section | OpenAI + Anthropic layering docs |
+| `REFERENCE_INVENTORY_BLOAT` | warn | >8 links in >15-line H2 section | OpenAI skills progressive disclosure |
+| `SIMILAR_SECTION_CONTENT` | warn | bigram Jaccard >0.5 | minimal-requirements research |
 | `BROKEN_FILE_REFERENCE` | error | unresolved `@import` or `[](path)` | always |
 | `LINT_RULES_DETECTED` | warn | style/format rules in AGENTS.md | HumanLayer |
 | `VAGUE_DIRECTIVE` | warn | "write clean code" etc. | blakecrosley |
@@ -231,7 +234,7 @@ node bin/agents-md-polish.js init --tools claude,codex --project-dir /tmp/test -
 v0.1 (current):
 
 - Claude Code + Codex install
-- 12 audit checks
+- 15 audit checks
 - AGENTS.md / CLAUDE.md generation
 
 v0.2 (planned):
