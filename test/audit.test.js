@@ -103,6 +103,27 @@ test('audit fires CAPS_IMPERATIVE_COUNT on heavy MUST/ALWAYS', async () => {
   } finally { await cleanup(); }
 });
 
+test('audit fires CAPS_IMPERATIVE_RATIO when caps dominate bullets', async () => {
+  const { dir, cleanup } = await makeTmpRepo();
+  try {
+    const p = await writeFixture(dir, 'AGENTS.md', `# AGENTS.md\n## Rules\n- MUST do this\n- Keep context small\n`);
+    const r = await audit(p);
+    const issue = r.issues.find((i) => i.rule === 'CAPS_IMPERATIVE_RATIO');
+    assert.equal(issue?.severity, 'warn');
+  } finally { await cleanup(); }
+});
+
+test('audit fires NESTED_SPLIT_SUGGEST when byte threshold is exceeded', async () => {
+  const { dir, cleanup } = await makeTmpRepo();
+  try {
+    const body = `# AGENTS.md\n\n## Notes\n${'a'.repeat(21 * 1024)}`;
+    const p = await writeFixture(dir, 'AGENTS.md', body);
+    const r = await audit(p);
+    const issue = r.issues.find((i) => i.rule === 'NESTED_SPLIT_SUGGEST');
+    assert.equal(issue?.severity, 'info');
+  } finally { await cleanup(); }
+});
+
 test('audit fires BROKEN_FILE_REFERENCE on missing markdown link', async () => {
   const { dir, cleanup } = await makeTmpRepo();
   try {
