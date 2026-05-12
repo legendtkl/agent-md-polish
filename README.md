@@ -3,6 +3,14 @@
 Audit and polish `AGENTS.md` / `CLAUDE.md` guidance files for code agents
 (Claude Code, OpenAI Codex). Zero dependencies, Node ≥ 20.
 
+## Current scope
+
+v0.1 only supports `AGENTS.md` and `CLAUDE.md` as project guidance files.
+It can install helper skills/commands for Claude Code and Codex, but it does
+not read, create, audit, or update other agent configuration formats such as
+`GEMINI.md`, `.cursorrules`, `.cursor/rules/`, `.windsurfrules`, or GitHub
+Copilot instruction files.
+
 ## Why short and executable?
 
 - Anthropic recommends keeping CLAUDE.md **under 200 lines**: longer files
@@ -175,9 +183,10 @@ Run `agents-md-polish <command> --help` for the full flag list.
 | Project guidance | `AGENTS.md`, `CLAUDE.md` (with `--create-agents`, `--bridge`) |
 | Config | `.agents-md-polish/config.json` |
 
-`.agents/skills/` is the cross-tool convention used by Codex, Cursor, and
-OpenCode. v0.1 ships skill installation for **Claude Code and Codex only**;
-adding the other tools is a v0.2 task.
+`.agents/skills/` is the convention this project uses for Codex skill
+installation. v0.1 ships install support for **Claude Code and Codex only**,
+and project guidance file support is limited to **`AGENTS.md` and
+`CLAUDE.md`**.
 
 ## Audit rules (v0.1)
 
@@ -239,7 +248,7 @@ v0.1 (current):
 
 v0.2 (planned):
 
-- Cursor, OpenCode, Windsurf, Gemini, Copilot adapters
+- Additional tool adapters, evaluated separately from guidance-file support
 - `--scope user` for global-scope installs
 - `agents-md-polish update` (smart-diff vs. just-rerun-init)
 - `--delivery plugin` (Claude + Codex marketplace scaffolding)
