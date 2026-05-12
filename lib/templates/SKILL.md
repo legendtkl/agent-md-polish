@@ -1,9 +1,9 @@
 ---
 name: agents-md-polish
 description: |
-  Audit and improve AGENTS.md / CLAUDE.md / GEMINI.md guidance files. Use this skill when
+  Audit and improve AGENTS.md / CLAUDE.md guidance files. Use this skill when
   the user asks to audit, polish, improve, shrink, refactor, fix, lint, or
-  optimize AGENTS.md / CLAUDE.md / GEMINI.md / .cursorrules; when they want to
+  optimize AGENTS.md or CLAUDE.md; when they want to
   convert a bulky CLAUDE.md into a short AGENTS.md plus a CLAUDE.md bridge;
   when they want to create a starter AGENTS.md from scratch; or when they want
   to understand why an agent is ignoring rules in the guidance file.
@@ -25,7 +25,7 @@ adherence." Bloated files cause agents to ignore your actual rules.
 Find guidance files in the current project:
 
 ```
-AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules
+AGENTS.md, CLAUDE.md
 ```
 
 Check the repo root first, then any nested `AGENTS.md` files in subdirectories
@@ -80,8 +80,11 @@ collapsing CLAUDE.md to a single-line bridge:
 @AGENTS.md
 ```
 
+Use `references/claude-bridge-template.md` for the bridge pattern and the
+short explanation to show the user.
+
 Only keep Claude-specific addenda below the import line if they are *not*
-useful to other agents (Codex, Cursor, OpenCode all read AGENTS.md natively).
+useful to Codex.
 
 ## Create path (when no guidance file exists)
 

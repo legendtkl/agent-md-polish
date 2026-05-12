@@ -8,6 +8,24 @@ installed). This document is the *agent-facing* reference: when the
 skill is running the polish workflow, look up each issue here for the
 *why* and the recommended fix.
 
+## Table of Contents
+
+- [Severity scale](#severity-scale)
+- [Rules](#rules)
+  - [`ROOT_LINE_COUNT` — file length](#root_line_count--file-length)
+  - [`ROOT_BYTE_SIZE` — file size](#root_byte_size--file-size)
+  - [`NESTED_SPLIT_SUGGEST` — monorepo split](#nested_split_suggest--monorepo-split)
+  - [`SECTION_COUNT_H1_H2` — section sprawl](#section_count_h1_h2--section-sprawl)
+  - [`MAX_BULLETS_PER_SECTION` — section density](#max_bullets_per_section--section-density)
+  - [`INLINE_CODE_BLOCK_LINES` — embedded code blocks](#inline_code_block_lines--embedded-code-blocks)
+  - [`CAPS_IMPERATIVE_COUNT` and `CAPS_IMPERATIVE_RATIO` — emphasis abuse](#caps_imperative_count-and-caps_imperative_ratio--emphasis-abuse)
+  - [`BROKEN_FILE_REFERENCE` — error](#broken_file_reference--error)
+  - [`LINT_RULES_DETECTED` — warn](#lint_rules_detected--warn)
+  - [`VAGUE_DIRECTIVE` — warn](#vague_directive--warn)
+  - [`AGENTS_CLAUDE_DUPLICATION` — warn](#agents_claude_duplication--warn)
+- [What we don't lint (and why)](#what-we-dont-lint-and-why)
+- [The AWS test (manual gate)](#the-aws-test-manual-gate)
+
 ## Severity scale
 
 - **error** — high confidence the file actively misleads agents (broken
