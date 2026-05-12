@@ -6,6 +6,22 @@ Anti-patterns and the recommended fixes, with citations. Use this as the
 diagnosis lookup when an audit issue matches a pattern below — give the
 user the one-line *why* and propose the fix.
 
+## Table of Contents
+
+- [1. Vague directives](#1-vague-directives)
+- [2. Auto-generated dumps](#2-auto-generated-dumps)
+- [3. Length bloat](#3-length-bloat)
+- [4. Style/lint rules in AGENTS.md](#4-stylelint-rules-in-agentsmd)
+- [5. Architecture / directory dumps](#5-architecture--directory-dumps)
+- [6. Stale file references](#6-stale-file-references)
+- [7. Secrets / credentials](#7-secrets--credentials)
+- [8. Aspirational patterns](#8-aspirational-patterns)
+- [9. Negative-rule accumulation](#9-negative-rule-accumulation)
+- [10. AGENTS.md ⇄ CLAUDE.md duplication](#10-agentsmd--claudemd-duplication)
+- [11. Pasting commands instead of pointing at scripts](#11-pasting-commands-instead-of-pointing-at-scripts)
+- [12. MUST / ALWAYS / NEVER overuse](#12-must--always--never-overuse)
+- [The AWS test](#the-aws-test)
+
 ## 1. Vague directives
 
 **Symptom:** "Write clean code", "follow best practices", "be careful".
